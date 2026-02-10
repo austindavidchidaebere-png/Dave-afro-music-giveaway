@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DaveStin Music — Subscriber Giveaway</title>
+  <meta name="description" content="Subscribe to DaveStin Music and enter our official giveaway. Transparent rules. No guarantees. Winners announced publicly." />
+  <style>
+    :root {
+      /* DaveStin Music brand palette */
+      --bg:#0b0b0f;          /* deep black */
+      --card:#141421;        /* midnight indigo */
+      --accent:#f5c542;      /* gold highlight */
+      --accent-2:#6c5ce7;    /* royal purple */
+      --text:#f5f6ff;        /* soft white */
+      --muted:#b8bbff;       /* lavender */
+    }
+    *{box-sizing:border-box;font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,sans-serif}
+    body{margin:0;min-height:100vh;background:radial-gradient(1200px 600px at 10% -10%,#2a1f5f,transparent),var(--bg);color:var(--text);display:flex;align-items:center;justify-content:center;padding:16px}
+    .card{max-width:520px;width:100%;background:linear-gradient(180deg,rgba(255,255,255,.04),transparent),var(--card);border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.45);padding:22px}
+    h1{margin:0 0 6px;font-size:1.6rem}
+    p{margin:8px 0;color:var(--muted)}
+    .steps{margin:14px 0 10px}
+    .step{display:flex;gap:10px;margin:8px 0}
+    .badge{min-width:26px;height:26px;border-radius:999px;background:var(--accent);display:grid;place-items:center;font-weight:700}
+    .cta{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+    .btn{appearance:none;border:0;border-radius:12px;padding:12px 16px;font-weight:700;cursor:pointer}
+    .primary{background:linear-gradient(135deg,var(--accent),#ffd86b);color:#1b1b1b}
+    .ghost{background:linear-gradient(135deg,#2b2b55,var(--accent-2));color:#fff}
+    .whatsapp{display:block;margin:14px 0;padding:14px;text-align:center;font-weight:700;border-radius:12px;background:linear-gradient(135deg,#25D366,#1ebe5d);color:#fff;text-decoration:none}
+    .timer{text-align:center;margin:16px 0;padding:14px;background:#10144a;border-radius:12px}
+    #countdown{font-size:1.6rem;font-weight:800;letter-spacing:2px}
+
+    .rules{font-size:.9rem;background:#10144a;border-radius:12px;padding:12px;margin-top:14px}
+    .fine{font-size:.85rem;color:#c8ccff}
+    footer{margin-top:12px;font-size:.8rem;color:#c8ccff;text-align:center}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <h1>DaveStin Music 🎶</h1>
+    <p>Official subscriber giveaway page. Clear rules. No pressure.</p>
+
+    <section class="steps">
+      <div class="step"><div class="badge">1</div><div><strong>Subscribe</strong> to the YouTube channel.</div></div>
+      <div class="step"><div class="badge">2</div><div><strong>Enter the giveaway</strong> using our official form.</div></div>
+      <div class="step"><div class="badge">3</div><div><strong>Wait for results</strong>. Winners are announced publicly within 3 days.</div></div>
+    </section>
+
+    <div class="cta">
+      <a class="btn primary" href="https://www.youtube.com/@DaveStinMusic" target="_blank" rel="noopener">Subscribe on YouTube</a>
+      <a class="btn ghost" href="#" onclick="alert('Use the WhatsApp button below to confirm participation.');return false;">Enter Giveaway</a>
+    </div>
+
+    <a class="whatsapp" href="https://wa.me/?text=I%20have%20subscribed%20to%20DaveStin%20Music%20and%20want%20to%20join%20the%20giveaway" target="_blank" rel="noopener">
+      💬 Chat on WhatsApp
+    </a>
+
+    <div class="timer">
+      <p><strong>Giveaway closes in:</strong></p>
+      <div id="countdown">05:00:00</div>
+    </div>
+
+    <div class="rules">
+      <strong>Rules & Transparency</strong>
+      <ul class="fine">
+        <li>No guaranteed rewards. This is a giveaway, not a promise.</li>
+        <li>Never ask for sensitive info (no phone numbers, no OTPs).</li>
+        <li>Do not require staying subscribed after the draw.</li>
+        <li>Winners and proof posted on the channel/community tab.</li>
+      </ul>
+    </div>
+
+    <footer>
+      © <span id="y"></span> DaveStin Music · Fair & transparent giveaways only
+    </footer>
+  </main>
+  <script>
+    document.getElementById('y').textContent=new Date().getFullYear();
+
+    // 5-hour countdown timer
+    let remaining = 5 * 60 * 60; // seconds
+    const el = document.getElementById('countdown');
+    const timer = setInterval(() => {
+      const h = String(Math.floor(remaining / 3600)).padStart(2,'0');
+      const m = String(Math.floor((remaining % 3600) / 60)).padStart(2,'0');
+      const s = String(remaining % 60).padStart(2,'0');
+      el.textContent = `${h}:${m}:${s}`;
+      remaining--;
+      if (remaining < 0) {
+        clearInterval(timer);
+        el.textContent = 'ENDED';
+      }
+    }, 1000);
+  </script>
+</body>
+</html>
